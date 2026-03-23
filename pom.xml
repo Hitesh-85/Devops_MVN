@@ -29,4 +29,44 @@
         </dependency>
     </dependencies>
 
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.2.0</version>
+
+                <executions>
+                    <execution>
+                        <!-- Before packaging -->
+                        <phase>prepare-package</phase>
+
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+
+                        <configuration>
+                            <!-- Output to /docs folder -->
+                            <outputDirectory>${project.basedir}/docs</outputDirectory>
+
+                            <resources>
+                                <resource>
+                                    <!-- Source directory -->
+                                    <directory>src/main/resources</directory>
+
+                                    <includes>
+                                        <!-- Copy all files -->
+                                        <include>**/*</include>
+                                    </includes>
+                                </resource>
+                            </resources>
+                        </configuration>
+
+                    </execution>
+                </executions>
+
+            </plugin>
+        </plugins>
+    </build>
+
 </project>
